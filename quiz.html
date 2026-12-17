@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3154e8">
+<title>بنك أسئلة العملي | Python &amp; Machine Learning</title>
+<meta name="description" content="تدرّب على 95 سؤالًا في بايثون وتعلّم الآلة مع التصحيح الفوري والشرح بالعربي. احفظ الأسئلة وراجع أخطاءك.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='10' fill='%233153ed'/%3E%3Cpath d='M9 19l7 7 13-14' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>:root{--bg:#f4f6fb;--line:#e1e6f0;--ink:#15233f;--muted:#616f88;--blue:#3054e8;--pale:#eef2ff;--green:#087753;--ok:#e5f8ef;--red:#ba3146;--bad:#ffedf0;--r:19px;font-family:"IBM Plex Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{min-height:100vh;padding-bottom:28px}button{cursor:pointer;font:inherit;font-weight:600;color:inherit;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:11px;transition:background .14s,border-color .14s,box-shadow .14s;touch-action:manipulation}button:focus-visible{outline:3px solid #9db6fc;outline-offset:2px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.wrap{width:min(1140px,93%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.top,.brand,.tools,.hero,.nav,.meter,.bottom,.mapTitle,.mobile{display:flex;align-items:center;justify-content:space-between}.top{height:84px}.brand{gap:11px}.brand h1{font-size:1.35rem;line-height:1.5}.brand div[dir]{font:500 .84rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--muted)}.tools{gap:13px;flex-direction:row-reverse}.tools button{font-size:.93rem;padding:0 15px;color:var(--muted)}#share{background:var(--pale);color:var(--blue)}#share:hover{background:#dce5ff}main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px;margin:32px auto 0;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 4px 13px #18336605,0 2px 3px #22335803;overflow:hidden}#quiz{min-width:0}.hero{color:white;background:linear-gradient(115deg,#243fbf 0%,#325df4 50%,#284ae2 100%);height:135px;position:relative;justify-content:flex-start;isolation:isolate;gap:18px;padding:0 32px}.art{position:absolute;left:0;top:0;height:100%;width:auto;z-index:-1}.topic{display:flex;align-items:center;gap:7px;font:600 .92rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;width:fit-content;color:#e7f1ff}.topic .icon{width:18px;stroke-width:2.3}.heading h2{font-size:1.65rem;margin-top:4px;line-height:1.5}.heading h2 span{font-weight:400;font-size:1.05rem;color:#e1eaff}#save{width:41px;border:1px solid #ffffff57;background:#ffffff16}#save[aria-pressed=true]{color:#ffe482;background:#2e43af}#save[aria-pressed=true] svg{fill:currentColor}#save:hover{background:#ffffff33}
+.body{padding:30px 32px 23px}.body [lang=en]{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}#prompt{font-size:clamp(1.22rem,1.7vw,1.48rem);letter-spacing:-.025em;line-height:1.46;outline:none}pre{background:#111e38;color:#e6f1ff;padding:16px;border-radius:12px;font: .91rem/1.62 Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}#choices{display:grid;gap:12px;margin-top:24px}.option{font-weight:500;text-align:left;padding:13px 17px;gap:15px;border:1.5px solid #dbe1ed;border-radius:13px;min-height:66px;line-height:1.45;font-size:1.06rem;justify-content:flex-start;min-width:0}.option span{min-width:0}.option b{width:35px;height:35px;flex:none;display:grid;place-items:center;border-radius:9px;background:#f0f3f9;color:#50617b;font-size:.94rem;font-weight:650}.option i{margin-left:auto;width:19px;height:19px;border-radius:50%;border:1.5px solid #c6cfdf;display:grid;place-items:center;flex:none}.option .icon{width:15px;height:15px;stroke-width:2.8}.option:disabled{opacity:1}.option.good,.num.good{background:var(--ok);color:var(--green);border-color:#79ccab}.option.bad,.num.bad{background:var(--bad);color:var(--red);border-color:#f7a8b3}.good b,.good i{background:var(--green);color:white;border:0}.bad b,.bad i{background:var(--red);color:white;border:0}.option.program span{font: .95rem/1.5 Menlo,Consolas,monospace}
+@media(hover:hover){.option:enabled:hover{background:#f6f8ff;border-color:#6988fc}.option:enabled:hover b{color:var(--blue);background:#e0e9ff}.option:enabled:hover i{border-color:var(--blue)}button:enabled:hover{background:#eef3fb}}
+.nav{border-top:1px solid var(--line);margin-top:26px;padding-top:21px;gap:8px}.nav button,#actions button,#mapAction button{min-height:46px;padding:0 23px;border:1px solid var(--line)}.nav button{min-width:111px}button.primary{background:var(--blue);color:white;border-color:transparent!important}button.primary:hover{background:#1d3fc9}#reveal{border:none;color:var(--muted);font-size:.94rem;padding:0 8px}#feedback{margin-top:16px;background:#f1f5ff;line-height:1.75;padding:14px 18px;border-radius:12px;color:#324666;overflow-wrap:anywhere}#feedback strong{color:var(--blue);display:block}#feedback .positive{color:var(--green)}#feedback .negative{color:var(--red)}#feedback a{color:var(--blue);font-size:.89rem}#feedback.warning{background:#fff6df;color:#705016}#feedback.warning strong{color:#81580c}.bottom{gap:10px;color:var(--muted);font-size:.88rem;margin:10px 4px}.bottom span{display:flex;align-items:center;gap:7px}.bottom svg{width:17px}.bottom button{color:var(--blue);padding:0 8px;white-space:nowrap}
+aside{display:grid;gap:18px;min-width:0}.progress,.map{padding:20px 22px}.meter h2,.map h2,#modal h2{font-size:1.18rem}#total{color:var(--muted);font-size:.93rem;margin-top:4px}.ring{border-radius:50%;height:67px;width:67px;display:grid;place-items:center;background:conic-gradient(var(--blue) var(--value,0%),#eaf0fd 0)}.ring b{display:grid;place-items:center;background:white;width:55px;height:55px;border-radius:50%;font:bold 1.05rem Arial;color:var(--blue)}
+#stats,#mStats{display:flex;justify-content:space-around}#stats{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}.metric{display:flex;align-items:center;flex-direction:column;gap:5px;color:var(--muted);font-size:.895rem;flex:1}.metric+.metric{border-right:1px solid var(--line)}.metric b{display:flex;align-items:center;gap:6px;color:#475974;font:bold 1.15rem Arial}.metric .icon{height:18px;width:18px}.metric:nth-child(1) b{color:var(--green)}.metric:nth-child(2) b{color:var(--red)}.metric:not(:last-child) svg{border-radius:50%;background:var(--ok);padding:2px;stroke-width:3}.metric:nth-child(2) svg{background:var(--bad)}
+.tabs{display:flex;gap:3px;background:#f0f3f9;padding:4px;border-radius:11px;margin:14px 0 17px}.tabs button{flex:1;font-size:.89rem;min-height:33px;border-radius:8px;color:var(--muted)}.tabs [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #15233f17}
+#grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}#grid p{grid-column:1/-1;text-align:center;margin:18px 0;color:var(--muted)}.num{border-radius:7px;min-height:31px;background:#f4f6fb;color:#52627e;border:1px solid transparent;font:500 .88rem Arial;position:relative}.num[aria-current=true]{background:var(--blue);color:white;font-weight:700}.num.marked:after{content:'';width:6px;height:6px;position:absolute;right:1px;top:1px;background:#efa523;border-radius:50%}.num:enabled:hover{box-shadow:inset 0 0 0 1.5px var(--blue);background:#e4ecff;color:#143dc2}#mapAction button{width:100%;margin-top:14px;color:var(--blue)}.mobile,#closeMap{display:none}dialog{color:var(--ink);padding:0;border:0;border-radius:var(--r);width:min(425px,94vw);max-height:91dvh}dialog::backdrop{background:#101d3e70;backdrop-filter:blur(3px)}.modalBody{padding:24px}#modalContent{margin:15px 0 19px;line-height:1.8;color:var(--muted)}#modalContent b{color:var(--blue);font-size:1.45rem}#modalContent input{color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;font:inherit}#actions{display:grid;gap:8px}#close,#closeMap{width:38px;background:#f1f4fa}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14213f;color:white;padding:12px 22px;border-radius:12px;box-shadow:0 8px 23px #0002;width:max-content;max-width:90vw;z-index:5}
+@media(max-width:1000px){main.wrap{grid-template-columns:minmax(0,1fr) 290px;gap:18px}.body{padding:23px}.progress,.map{padding:16px}.art{left:-24px}.hero{height:112px;padding:0 20px}.heading h2{font-size:1.4rem}#grid{gap:4px}.nav button{min-width:90px}}
+@media(max-width:815px){.wrap{max-width:665px}.top{height:72px}main.wrap{display:block;margin-top:14px}aside{display:none}.mobile{display:flex;margin-bottom:12px}#closeMap{display:inline-flex}#mStats{flex:1;max-width:345px}.metric{flex-direction:row;align-items:center;justify-content:center;gap:5px}.metric b{font-size:.97rem}.metric svg{display:none}.metric{font-size:.86rem}#mapBtn{font-size:.95rem;color:var(--blue);padding:0 9px;background:white;border:1px solid var(--line)}#grid{gap:6px}.num{min-height:35px}.hero{height:106px}.body{padding:24px}.art{left:-14px}.tools button{padding:0 11px}.tools{gap:6px}.tools button span{display:none}#resetBtn{border:1px solid var(--line)}}
+@media(max-width:520px){:root{--r:16px}.top{height:67px}.brand{gap:7px}.brand>svg{width:36px}.brand h1{font-size:1.1rem}.brand div[dir]{font-size:.72rem}.hero{height:96px;padding:0 17px;gap:10px}.heading h2{font-size:1.3rem;margin-top:2px}.heading h2 span{font-size:.94rem}.topic{font-size:.81rem;gap:5px}.art{height:89%;top:6%;left:-29px}.body{padding:19px 16px 16px}.option{min-height:57px;gap:11px;font-size:1rem;padding:10px 12px}.option b{width:31px;height:31px}.option.program span,pre{font-size:.86rem}.option i{width:17px;height:17px}#prompt{font-size:1.16rem}#choices{gap:10px;margin-top:18px}.nav{margin-top:18px;padding-top:16px;gap:3px}.nav button{min-width:74px;padding:0 11px;font-size:.94rem}#reveal{font-size:.85rem;gap:5px;padding:0 5px}#reveal .icon{width:17px}#feedback{font-size:.97rem;padding:11px 13px}.bottom span{font-size:.78rem;gap:5px}.bottom button{font-size:.83rem;padding:0}.bottom button svg{display:none}#save{width:36px;min-height:36px}.mobile{gap:6px}.metric{font-size:.81rem}#mapBtn{font-size:.87rem}#mapBtn svg{width:17px}}
+@media(max-width:370px){.art{left:-32px;height:76%;top:12%}.hero{padding:0 12px}.body{padding:16px 12px}.metric{flex-direction:column}#reveal .icon{display:none}.tools button{padding:0 8px}.heading h2{font-size:1.15rem}.topic{font-size:.74rem}.bottom svg{display:none}.nav button{min-width:67px}.map{padding:11px}#grid{gap:4px}}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5Z"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8"/></symbol>
+<symbol id="gridIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10.5 13.5a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7L12 5M13.5 10.5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12 19"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M6 7l-5 5 5 5M18 7l5 5-5 5M14 3l-4 18"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12S5 4 12 4s10.5 8 10.5 8S19 20 12 20 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 19v-6m8 6V4m8 15V9"/></symbol>
+</svg>
+<header><div class="wrap top">
+<div class="brand">
+<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="3" y="6" width="32" height="37" rx="8" transform="rotate(-10 19 24)" fill="#a8c4ff"/><rect x="9" y="3" width="35" height="39" rx="9" fill="#3156eb" stroke="white" stroke-width="2"/><path d="m18 22 6 6 11-12" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h1>بنك أسئلة العملي</h1><div dir="ltr" lang="en">Python &amp; Machine Learning</div></div>
+</div>
+<div class="tools"><button id="share" aria-label="مشاركة الموقع"><svg class="icon"><use href="#link"/></svg><span>مشاركة</span></button>
+<button id="resetBtn" aria-label="البدء من جديد" title="البدء من جديد"><svg class="icon"><use href="#reset"/></svg><span>البدء من جديد</span></button></div>
+</div></header>
+<main class="wrap">
+<section id="quiz">
+<div class="mobile">
+<button id="mapBtn"><svg class="icon"><use href="#gridIcon"/></svg>الأسئلة</button>
+<div id="mStats"></div>
+</div>
+<article class="panel">
+<div class="hero">
+<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="laptop" x2="1" y2="1"><stop stop-color="#f7fffe"/><stop offset="1" stop-color="#8ec4ff"/></linearGradient>
+<linearGradient id="screen" x2=".95" y2="1"><stop stop-color="#12267c"/><stop offset="1" stop-color="#1947bd"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#6490fb"/><stop offset=".55" stop-color="#dceeff"/><stop offset="1" stop-color="#6895f9"/></linearGradient>
+<pattern id="mesh" width="66" height="36" patternUnits="userSpaceOnUse"><path d="M0 0L66 36M66 0L0 36" stroke="#bed6ff" stroke-width=".8" opacity=".35"/></pattern>
+<linearGradient id="glow"><stop stop-color="white"/><stop offset=".58" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<mask id="fade"><rect width="360" height="140" fill="url(#glow)"/></mask>
+<g id="cube"><path d="M0 0l14-8 14 8-14 8Z" fill="#cafaff"/><path d="M0 0l14 8v16L0 16Z" fill="#62ddea"/><path d="M14 8l14-8v16l-14 8Z" fill="#26a4ee"/></g>
+</defs>
+<rect width="360" height="140" fill="url(#mesh)" mask="url(#fade)"/>
+<path d="M38 97l42 23 46-25m91 2 44-24 35 19M59 58l-26 15" stroke="#80c4ff" stroke-linecap="round" stroke-dasharray="4 4"/>
+<use href="#cube" transform="translate(222 36) scale(.82)"/><use href="#cube" transform="translate(25 81) scale(.66)"/>
+<path d="M60 31v12m-6-6h12m215 66v8m-4-4h8m-94-83v9m-4-5h8" stroke="#e4faff" stroke-width="2" stroke-linecap="round"/>
+<path d="m70 99 77-39 90 41-80 39Z" fill="#162797" opacity=".38"/>
+<g transform="translate(8 -4)">
+<path d="M94 78 82 23q-1-6 6-9l6-2 79 34q5 2 6 8l10 62Z" fill="#80aeff"/>
+<path d="M94 80 83 19q-1-7 6-5l76 32q4 2 5 8l10 59Z" fill="url(#laptop)"/>
+<path d="M97 77 87 20l78 33 10 56Z" fill="url(#screen)"/>
+<g transform="matrix(1 .425 .175 1 103 36)" stroke="#82f2ff" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 8 5 17l10 8m24-17 10 9-10 8M31 3l-8 27" stroke-width="4.2"/>
+<path d="M1 36h16m5 0h27" stroke-width="2.6" stroke="#84a4fb"/>
+</g>
+</g>
+<path d="M55 98l47-22 86 36v5l-45 21q-4 2-9 0L58 105q-3-2-3-7Z" fill="url(#edge)"/>
+<path d="M56 96l46-20 86 35-45 21q-4 2-8 0l-78-32q-4-2-1-4Z" fill="url(#laptop)"/>
+<g transform="matrix(.95 .395 -.92 .425 103 80)" fill="#4c70db">
+<rect width="76" height="24" rx="2"/><path d="M0 6h76M0 12h76M0 18h76M8 0v24M17 0v24M26 0v24M35 0v18M44 0v18M53 0v24M62 0v24M70 0v24" stroke="#c4e1ff" stroke-width="1.5"/><rect x="27" y="28" width="23" height="11" rx="2" fill="#98bffa"/></g>
+</svg>
+<div class="heading"><div class="topic" dir="ltr"><svg class="icon"><use href="#code"/></svg><span id="topic"></span></div><h2 id="questionNo"></h2></div>
+<button id="save" title="حفظ السؤال" aria-label="حفظ السؤال"><svg class="icon"><use href="#bookmark"/></svg></button>
+</div>
+<div class="body">
+<div lang="en" dir="ltr">
+<h3 id="prompt" tabindex="-1"></h3><pre id="snippet" hidden></pre>
+<div id="choices" role="group" aria-label="Answer choices"></div>
+</div>
+<div id="feedback" role="status" hidden></div>
+<div class="nav">
+<button id="back">السابق</button><button id="reveal"><svg class="icon"><use href="#eye"/></svg>إظهار الإجابة</button>
+<button class="primary" id="next">التالي</button></div>
+</div>
+</article>
+<div class="bottom"><span><svg class="icon"><use href="#info"/></svg>التصحيح حسب الإجابات المظللة في الملف</span><button id="results">عرض النتيجة<svg class="icon"><use href="#chart"/></svg></button></div>
+</section>
+<aside>
+<section class="panel progress">
+<div class="meter"><div><h2>تقدّمك</h2><div id="total"></div></div><div class="ring" dir="ltr"><b id="percent"></b></div></div>
+<div id="stats"></div>
+</section>
+<div id="mapSlot"><section class="panel map" id="map">
+<div class="mapTitle"><h2>خريطة الأسئلة</h2><button id="closeMap" aria-label="إغلاق"><svg class="icon"><use href="#x"/></svg></button></div>
+<div class="tabs"><button data-tab="all">الكل</button><button data-tab="wrong">الأخطاء</button><button data-tab="saved">المحفوظة</button></div>
+<div id="grid" dir="ltr"></div><div id="mapAction"></div>
+</section></div>
+</aside>
+</main>
+<dialog id="mapDialog"></dialog><dialog id="modal" aria-labelledby="modalTitle"><div class="modalBody"><div class="mapTitle"><h2 id="modalTitle"></h2><button id="close" aria-label="إغلاق"><svg class="icon"><use href="#x"/></svg></button></div><div id="modalContent"></div><div id="actions"></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>const bank=[
+ {
+  "id": 1,
+  "title": "Which of the following is not a Python operator?",
+  "code": "",
+  "opts": [
+   "Arithmetic operator",
+   "Inference operator",
+   "Logical operator",
+   "Comparison operator"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "الحساب والمقارنة والمنطق أنواع من المعاملات في بايثون، أما Inference فليس نوعًا منها."
+ },
+ {
+  "id": 2,
+  "title": "Python lists can be delimited by square brackets ([ ]), with the first element at index 0.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "نكتب عناصر القائمة بين قوسين مربعين، ويبدأ ترقيمها من الصفر."
+ },
+ {
+  "id": 3,
+  "title": "The for loop in Python can iterate over elements of any list.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "تمرّ حلقة for على عناصر القائمة واحدًا تلو الآخر."
+ },
+ {
+  "id": 4,
+  "title": "Which of the following statements about creating functions in Python are true?",
+  "code": "",
+  "opts": [
+   "Functions created start with \"def\", followed by the names and parentheses (( )).",
+   "The parameters shall be put in parentheses (( )).",
+   "Function contents start with colons (:) and need to be indented.",
+   "All of them"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "نكتب def ثم اسم الدالة ومعاملاتها بين قوسين، ونختم السطر بنقطتين ونُزيح جسم الدالة للداخل."
+ },
+ {
+  "id": 5,
+  "title": "Function are organized code segments which cannot be reused to implement single or related operations.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "يمكن استدعاء الدالة نفسها أكثر من مرة لتنفيذ المهمة دون تكرار الكود."
+ },
+ {
+  "id": 6,
+  "title": "Continue statements in python are used to skip the rest of the statement in the body of loop for the current iteration and jump to the beginning of the loop for next iteration.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "تتخطى continue ما تبقّى من التكرار الحالي وتنتقل إلى التكرار التالي."
+ },
+ {
+  "id": 7,
+  "title": "Which of the following is unchangeable in python?",
+  "code": "",
+  "opts": [
+   "Array",
+   "Tuple",
+   "Set",
+   "List"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "بعد إنشاء tuple لا يمكنك استبدال عناصرها أو حذفها أو إضافة عناصر إليها."
+ },
+ {
+  "id": 8,
+  "title": "Which of the following statements about python index are true?",
+  "code": "",
+  "opts": [
+   "Default index from right to left is numbered from -1",
+   "Default index from left to right is numbered from 1",
+   "Default index from right to left is numbered from 0",
+   "Default index from left to right is numbered from 0"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "الملف يختار A لأن آخر عنصر فهرسه ‎-1، وD صحيحة أيضًا لأن أول عنصر فهرسه 0."
+ },
+ {
+  "id": 9,
+  "title": "Linear regression is considered as",
+  "code": "",
+  "opts": [
+   "Supervised Technique",
+   "Unsupervised Technique",
+   "Semi- Supervised Technique"
+  ],
+  "key": 0,
+  "topic": "Linear Regression",
+  "note": "يتعلّم الانحدار الخطي من أمثلة نعرف فيها قيمة الهدف، لذلك يُعدّ تعلّمًا خاضعًا للإشراف."
+ },
+ {
+  "id": 10,
+  "title": "Regression can be",
+  "code": "",
+  "opts": [
+   "Linear regression",
+   "Non-linear regression",
+   "Linear & Non-linear regression",
+   "None"
+  ],
+  "key": 2,
+  "topic": "Linear Regression",
+  "note": "قد تكون العلاقة التي يصفها نموذج الانحدار خطية أو غير خطية."
+ },
+ {
+  "id": 11,
+  "title": "Linear regression can be",
+  "code": "",
+  "opts": [
+   "With one variable",
+   "Multiple variables",
+   "With one & multiple variables",
+   "None of them"
+  ],
+  "key": 2,
+  "topic": "Linear Regression",
+  "note": "يمكن للانحدار الخطي استخدام متغيّر مستقل واحد أو عدة متغيّرات مستقلة."
+ },
+ {
+  "id": 12,
+  "title": "Which is the correct syntax to create function?",
+  "code": "",
+  "opts": [
+   "Def Add_two_num(x,y):",
+   "Def Add_two_num(x,y)",
+   "Out= Def Add_two_num(x,y)",
+   "Add_two_num(x,y)"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "الملف يقصد A، والصيغة الصحيحة في بايثون تبدأ بحروف صغيرة مثل ‎def Add_two_num(x,y):‎."
+ },
+ {
+  "id": 13,
+  "title": "Is python support object-oriented?",
+  "code": "",
+  "opts": [
+   "Yes",
+   "No"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "تدعم بايثون البرمجة كائنية التوجّه من خلال الأصناف والكائنات والوراثة."
+ },
+ {
+  "id": 14,
+  "title": "Which Syntax is correct for IF statement?",
+  "code": "",
+  "opts": [
+   "If(experession)",
+   "If(experession):",
+   "None of them"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "الملف يقصد B لوجود النقطتين، والصيغة الصحيحة في بايثون تبدأ بحروف صغيرة مثل ‎if (expression):‎."
+ },
+ {
+  "id": 15,
+  "title": "The for loop statement in the Python language can iterate through the items in any sequence",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "تستطيع حلقة for المرور على عناصر أي تسلسل، مثل قائمة أو سلسلة نصية."
+ },
+ {
+  "id": 16,
+  "title": "The for loop statement in the Python language can not iterate through the items in any sequence",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "يمكن استخدام for مع التسلسلات، لذلك العبارة المنفية خاطئة."
+ },
+ {
+  "id": 17,
+  "title": "Vector is a number",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "المتجه مجموعة مرتّبة من المركّبات، أما القيمة العددية المفردة فتسمّى كمية قياسية."
+ },
+ {
+  "id": 18,
+  "title": "The Python language can use multiple statements on the same line, separated by commas \",\"",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "يمكن فصل التعليمات البسيطة في السطر نفسه بفاصلة منقوطة، ولا تكفي الفاصلة العادية."
+ },
+ {
+  "id": 19,
+  "title": "print in Python 3 must be used with \"()\".",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "في بايثون 3 أصبحت print دالة، لذلك نضع ما نريد طباعته بين قوسين عند استدعائها."
+ },
+ {
+  "id": 20,
+  "title": "The Python list can be identified by \" [] \", and the default index of the first element from left to right is 1.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "فهرس أول عنصر في القائمة هو 0، أما الفهرس 1 فيشير إلى العنصر الثاني."
+ },
+ {
+  "id": 21,
+  "title": "The Python list can be identified by \" [] \", and the default index of the first element from left to right is 0.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "القائمة تُكتب بين قوسين مربعين، وأول عنصر من اليسار فهرسه 0."
+ },
+ {
+  "id": 22,
+  "title": "What is wrong description of the Python module?",
+  "code": "",
+  "opts": [
+   "Python file ending with .py containing object definitions",
+   "Organizes Python code snippets",
+   "Python modules define functions,classes,variables but contain no executable code",
+   "Assigning code to a module makes code easier"
+  ],
+  "key": 2,
+  "topic": "Python",
+  "note": "يمكن أن يحتوي ملف الوحدة على تعليمات تُنفَّذ عند استيراده، لذلك الوصف C خاطئ."
+ },
+ {
+  "id": 23,
+  "title": "What is right description of the Python module?",
+  "code": "",
+  "opts": [
+   "Python file ending with .py containing object definitions",
+   "Organizes Python code snippets",
+   "Assigning relevant code to a module can make your code better and easier to understand.",
+   "All of them"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "تجميع التعريفات والأكواد المرتبطة في ملف ‎.py‎ يجعل تنظيمها وفهمها أسهل."
+ },
+ {
+  "id": 24,
+  "title": "What quotation marks can the Python language use?",
+  "code": "",
+  "opts": [
+   "Single quotes",
+   "Double quotes",
+   "Three quotes",
+   "All of them"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "تقبل بايثون علامات الاقتباس المفردة والمزدوجة والثلاثية لكتابة النصوص."
+ },
+ {
+  "id": 25,
+  "title": "What quotation marks can not the Python language use?",
+  "code": "",
+  "opts": [
+   "Single quotes",
+   "Double quotes",
+   "Three quotes",
+   "Four quotes"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "لا يوجد محدِّد مستقل للنصوص مكوّن من أربع علامات اقتباس في بايثون."
+ },
+ {
+  "id": 26,
+  "title": "Which is a Python operator?",
+  "code": "",
+  "opts": [
+   "arithmetic operator",
+   "Logical operator",
+   "Comparison operator",
+   "All of them"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "تدعم بايثون العمليات الحسابية والمنطقية والمقارنات، لذا تصحّ جميع الخيارات."
+ },
+ {
+  "id": 27,
+  "title": "Which is the correct description of the Python creation function?",
+  "code": "",
+  "opts": [
+   "The function starts with the def keyword followed by the function name and parentheses.",
+   "The parameters must be placed inside the parentheses.",
+   "The function body starts with a colon (:) and must be indented.",
+   "All of them"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "يبدأ تعريف الدالة بكلمة def ثم الاسم وقوسَي المعاملات، وتسبق جسمها المُزاح نقطتان."
+ },
+ {
+  "id": 28,
+  "title": "Which is the correct description of the Python creation function?",
+  "code": "",
+  "opts": [
+   "The function returns a value using return, and the function ends.",
+   "The function body starts with a colon (:) and must be indented.",
+   "The parameters must be placed inside the parentheses.",
+   "All of them"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "تعيد return قيمة وتنهي استدعاء الدالة، وباقي الخيارات تصف بنية تعريف الدالة بشكل صحيح."
+ },
+ {
+  "id": 29,
+  "title": "The continue statement in the Python language is used to jump out of this loop and then continue to execute the next round of statements.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "المقصود تخطّي بقية التكرار الحالي باستخدام continue مع استمرار الحلقة."
+ },
+ {
+  "id": 30,
+  "title": "The continue statement in the Python language can not used to jump out of this loop and can not then continue to execute the next round of statements.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "تسمح continue بالانتقال إلى التكرار التالي، أما الخروج من الحلقة كلها فيتم باستخدام break."
+ },
+ {
+  "id": 31,
+  "title": "The Python language does not allow embedding another loop body in a loop body.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 1,
+  "topic": "Python",
+  "note": "تسمح بايثون بوضع حلقة داخل أخرى، لذلك عبارة المنع خاطئة."
+ },
+ {
+  "id": 32,
+  "title": "The Python language allows embedding another loop body in a loop body.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "Python",
+  "note": "يمكن كتابة حلقة داخل جسم حلقة أخرى مع ضبط المسافات البادئة."
+ },
+ {
+  "id": 33,
+  "title": "What are Python data types?",
+  "code": "",
+  "opts": [
+   "string",
+   "list",
+   "tuple",
+   "All of them"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "كلّ من str وlist وtuple نوع بيانات متاح في بايثون."
+ },
+ {
+  "id": 34,
+  "title": "What are Python data types?",
+  "code": "",
+  "opts": [
+   "numbers",
+   "string",
+   "list",
+   "All of them"
+  ],
+  "key": 3,
+  "topic": "Python",
+  "note": "الأعداد والنصوص والقوائم كلها أنواع بيانات تدعمها بايثون."
+ },
+ {
+  "id": 35,
+  "title": "In Linear Regression, what is the correction of the following code?",
+  "code": "m = ((mean(xs)*mean(ys)) - mean(xs*ys)) / ((mean(xs)) - (mean(ys)))\nb = mean(ys) - (m * mean(xs))\nreturn m, b",
+  "opts": [
+   "b = mean(ys)**2 - (m * mean(xs)**2)",
+   "m = ((mean(xs**2)*mean(ys**2)) - mean(xs*ys)) / ((mean(xs)) - (mean(xs)))",
+   "b = mean(xs) - (m * mean(ys))",
+   "m = ((mean(xs)*mean(ys)) - mean(xs*ys)) / ((mean(xs)**2) - (mean(xs**2)))"
+  ],
+  "key": 3,
+  "topic": "Linear Regression",
+  "note": "مقام معادلة الميل هنا يساوي مربّع متوسط x مطروحًا منه متوسط مربّعات x."
+ },
+ {
+  "id": 36,
+  "title": "In Linear Regression, what is the correction of the following code?",
+  "code": "for i in range(len(ys_orig)):\n    y_mean_line.append(mean(ys_orig))\nsquared_error_reg = squared_error(ys_orig, ys_line)\nsquared_error_y_mean = squared_error(ys_orig, y_mean_line)\ncoefficient_of_determination = (squared_error_reg / squared_error_y_mean)",
+  "opts": [
+   "coefficient_of_determination = 1 - (squared_error_reg / squared_error_y_mean)",
+   "coefficient_of_determination = (squared_error_y_mean / squared_error_reg)",
+   "coefficient_of_determination = (squared_error_y_mean / squared_error_reg)",
+   "None"
+  ],
+  "key": 0,
+  "topic": "Linear Regression",
+  "note": "نحسب معامل التحديد R² بطرح نسبة مجموع مربّعات أخطاء النموذج إلى مجموع مربّعات الانحرافات عن المتوسط من 1."
+ },
+ {
+  "id": 37,
+  "title": "In Linear Regression, what is the correction of the following code?",
+  "code": "m = ((mean(xs)*mean(ys)) - mean(xs*ys)) / ((mean(xs)**2) - (mean(xs**2)))\nb = mean(ys) + (m * mean(xs))\nreturn m, b",
+  "opts": [
+   "m = ((mean(xs)*mean(ys)) - mean(xs*ys)) / ((mean(xs)) - (mean(xs)))",
+   "b = mean(ys) - (m * mean(xs))",
+   "m = ((mean(xs)*mean(ys)) - mean(xs*ys)) / ((mean(ys)**2) - (mean(ys**2)))",
+   "None"
+  ],
+  "key": 1,
+  "topic": "Linear Regression",
+  "note": "نحسب الثابت b بطرح حاصل ضرب الميل في متوسط x من متوسط y."
+ },
+ {
+  "id": 38,
+  "title": "In Linear Regression, what is the correction of the following code?",
+  "code": "m = ((mean(xs)*mean(ys)) - mean(xs*ys)) / ((mean(xs)**2) - (mean(xs**2)))\nb = ys - m * xs\nreturn m, b",
+  "opts": [
+   "b = mean(ys) - (m * mean(xs))",
+   "b = ys - (m * mean(xs))",
+   "b = mean(xs) - (m * mean(ys))",
+   "m = ((mean(xs**2)*mean(ys**2)) - mean(xs*ys)) / ((mean(xs)) - (mean(xs)))"
+  ],
+  "key": 1,
+  "topic": "Linear Regression",
+  "note": "الملف يظلّل B، لكن الصحيح رياضيًا هو A لأن الثابت b يحتاج إلى متوسط قيم ys لا القيم كلها."
+ },
+ {
+  "id": 39,
+  "title": "In Linear Regression, what is the correction of the following code?",
+  "code": "m = ((mean(xs)*mean(ys)) - mean(xs*ys)) / ((mean(xs)**2) - (mean(xs**2)))\nb = mean(xs) - (m * mean(xs))\nreturn m, b",
+  "opts": [
+   "b = mean(ys) - (m * mean(xs))",
+   "b = ys - (m * mean(xs))",
+   "b = mean(xs) - (m * mean(ys))",
+   "m = ((mean(xs**2)*mean(ys**2)) - mean(xs*ys)) / ((mean(xs)) - (mean(xs)))"
+  ],
+  "key": 0,
+  "topic": "Linear Regression",
+  "note": "نبدأ حساب الثابت b بمتوسط ys ثم نطرح منه حاصل ضرب الميل في متوسط xs."
+ },
+ {
+  "id": 40,
+  "title": "In Linear Regression, what is the correction of the following code?",
+  "code": "for i in range(len(ys_orig)):\n    squared_error_reg = squared_error(ys_orig, ys_line)\n    squared_error_y_mean = squared_error(ys_orig, y_mean_line)\ncoefficient_of_determination = 1 - (squared_error_y_mean / squared_error_reg)",
+  "opts": [
+   "coefficient_of_determination = 1 - (squared_error_reg / squared_error_y_mean)",
+   "coefficient_of_determination = (squared_error_y_mean / squared_error_reg)",
+   "coefficient_of_determination = (squared_error_y_mean / squared_error_reg)",
+   "None"
+  ],
+  "key": 0,
+  "topic": "Linear Regression",
+  "note": "في معادلة R² نضع خطأ النموذج في البسط وخطأ التنبؤ بالمتوسط في المقام ثم نطرح النسبة من 1."
+ },
+ {
+  "id": 41,
+  "title": "Which of the following is considered a classification algorithm ?",
+  "code": "",
+  "opts": [
+   "KNN",
+   "K-means",
+   "SVM",
+   "KNN and SVM"
+  ],
+  "key": 3,
+  "topic": "KNN",
+  "note": "يمكن استخدام KNN وSVM للتصنيف، بينما تجمع K-means البيانات في عناقيد."
+ },
+ {
+  "id": 42,
+  "title": "which of the following distances is used with KNN algorithm?",
+  "code": "",
+  "opts": [
+   "Manhattan",
+   "Euclidan",
+   "Mahalanobis",
+   "all of them"
+  ],
+  "key": 1,
+  "topic": "KNN",
+  "note": "الملف يختار B للمسافة الإقليدية، لكن KNN يقبل المقاييس الثلاثة، لذا D صحيحة في الحالة العامة."
+ },
+ {
+  "id": 43,
+  "title": "In KNN, what is the meaning of K?",
+  "code": "",
+  "opts": [
+   "number of clusters",
+   "number of neighbours",
+   "number of nearest neighbours",
+   "b and c"
+  ],
+  "key": 2,
+  "topic": "KNN",
+  "note": "الملف يختار C لأنها الأدقّ، إذ يحدّد K عدد أقرب الجيران المستخدمين في التنبؤ."
+ },
+ {
+  "id": 44,
+  "title": "In the built-in KNN program, which function is used to guess the class of a new point?",
+  "code": "",
+  "opts": [
+   "knn.Predict(incoming_point)",
+   "knn.predict(incoming_point)",
+   "knn.guess(incoming_point)",
+   "knn.Guess(incoming_point)"
+  ],
+  "key": 1,
+  "topic": "KNN",
+  "note": "تتنبأ الدالة predict المكتوبة بحروف صغيرة بفئة النقطة الجديدة بعد تدريب النموذج."
+ },
+ {
+  "id": 45,
+  "title": "In KNN, which function is used to fit the model using training data and target values?",
+  "code": "",
+  "opts": [
+   "knn.fit(training_data, target_values)",
+   "knn.Fit(training_data, target_values)",
+   "knn.Fit(target_values, training_data)",
+   "knn.fit(target_values, training_data)"
+  ],
+  "key": 0,
+  "topic": "KNN",
+  "note": "نمرّر إلى fit بيانات التدريب أولًا ثم الفئات المقابلة لها بالترتيب نفسه."
+ },
+ {
+  "id": 46,
+  "title": "In KNN, to sort distances in an ascending order we use which function?",
+  "code": "",
+  "opts": [
+   "Sort(distances)",
+   "sort(distances)",
+   "Sorted(distances)",
+   "sorted(distances)"
+  ],
+  "key": 3,
+  "topic": "KNN",
+  "note": "تعيد sorted قائمة جديدة بالمسافات مرتّبة تصاعديًا بشكل افتراضي."
+ },
+ {
+  "id": 47,
+  "title": "In the built-in KNN program, which statement is used to import the KNN classifier?",
+  "code": "",
+  "opts": [
+   "from sklearn import KNN",
+   "from sklearn import KNeighborsClassifier",
+   "from sklearn.neighbors import KNeighborsClassifier",
+   "All of them"
+  ],
+  "key": 2,
+  "topic": "KNN",
+  "note": "يوجد المصنّف KNeighborsClassifier داخل الوحدة sklearn.neighbors."
+ },
+ {
+  "id": 48,
+  "title": "In KNN, which statement is used to compute the Euclidian distance between each group feature and the incoming new feature?",
+  "code": "",
+  "opts": [
+   "np.linalg.Norm(np.array(features)-np.array(predict))",
+   "np.lin.Norm(np.array(features)-np.array(predict))",
+   "np.linalg.norm(np.array(features)-np.array(predict))",
+   "none of them"
+  ],
+  "key": 2,
+  "topic": "KNN",
+  "note": "تحسب np.linalg.norm طول متجه الفرق بين النقطتين، وهو المسافة الإقليدية بينهما."
+ },
+ {
+  "id": 49,
+  "title": "Which of the following techniques is not a classification technique?",
+  "code": "",
+  "opts": [
+   "KNN",
+   "K-means",
+   "SVM",
+   "Decision trees"
+  ],
+  "key": 1,
+  "topic": "KNN",
+  "note": "تجمع K-means النقاط المتشابهة من غير فئات محددة مسبقًا، بينما تُستخدم بقية الخوارزميات للتصنيف."
+ },
+ {
+  "id": 50,
+  "title": "Which of the following distances is not used in KNN technique?",
+  "code": "",
+  "opts": [
+   "Euclidan",
+   "Manhattan",
+   "Mahalanobis",
+   "b and c"
+  ],
+  "key": 3,
+  "topic": "KNN",
+  "note": "الملف يختار D، لكن KNN تقبل المسافات الثلاث، بما فيها Manhattan وMahalanobis، فلا يوجد خيار صحيح علميًا هنا."
+ },
+ {
+  "id": 51,
+  "title": "SVM can be",
+  "code": "",
+  "opts": [
+   "Supervised Technique",
+   "unSupervised Technique",
+   "SemiSupervised Technique",
+   "Reinforce Technique"
+  ],
+  "key": 0,
+  "topic": "SVM",
+  "note": "تتعلّم SVM في التصنيف المعتاد من أمثلة نعرف فئة كل منها مسبقًا."
+ },
+ {
+  "id": 52,
+  "title": "Algorithm that bases on finding a hyperplane that best divides a dataset into 2 classes.",
+  "code": "",
+  "opts": [
+   "KNN",
+   "Kmean",
+   "MeanShift",
+   "SVM"
+  ],
+  "key": 3,
+  "topic": "SVM",
+  "note": "تبحث SVM عن سطح فاصل يحقق أوسع هامش بين الفئتين."
+ },
+ {
+  "id": 53,
+  "title": "Margin is ----------- distance between hyperplane and support vectors.",
+  "code": "",
+  "opts": [
+   "Triple",
+   "Twice",
+   "Quadrant",
+   "None"
+  ],
+  "key": 1,
+  "topic": "SVM",
+  "note": "عرض الهامش الكامل يساوي ضعف المسافة من السطح الفاصل إلى أقرب متجه دعم في الحالة القابلة للفصل."
+ },
+ {
+  "id": 54,
+  "title": "When choosing a hyperplane in SVM, we choose the one with -------- margin.",
+  "code": "",
+  "opts": [
+   "Smallest",
+   "largest",
+   "All of above",
+   "None"
+  ],
+  "key": 1,
+  "topic": "SVM",
+  "note": "تختار SVM أكبر هامش ممكن لزيادة المسافة بين الحد الفاصل وأقرب نقاط الفئتين."
+ },
+ {
+  "id": 55,
+  "title": "If there exists at least one hyperplane that will separate classes, then the data are",
+  "code": "",
+  "opts": [
+   "linear Separable",
+   "nonlinear separable",
+   "All of above",
+   "None"
+  ],
+  "key": 0,
+  "topic": "SVM",
+  "note": "إذا أمكن فصل الفئتين بسطح خطي واحد فالبيانات قابلة للفصل خطيًا."
+ },
+ {
+  "id": 56,
+  "title": "Support vectors are datapoints that are closest to the hyperplane.",
+  "code": "",
+  "opts": [
+   "True",
+   "False"
+  ],
+  "key": 0,
+  "topic": "SVM",
+  "note": "في حالة الفصل التام، أقرب النقاط للسطح الفاصل هي متجهات الدعم التي تحدد موضعه."
+ },
+ {
+  "id": 57,
+  "title": "When the hyperplane is far from datapoints, a new sample close to old samples will be classified",
+  "code": "",
+  "opts": [
+   "Wrong",
+   "correctly",
+   "All of above",
+   "None"
+  ],
+  "key": 1,
+  "topic": "SVM",
+  "note": "النقطة الجديدة القريبة من عينة صحيحة التصنيف يُرجّح أن تبقى على الجانب نفسه إذا كان الهامش واسعًا."
+ },
+ {
+  "id": 58,
+  "title": "Which of the following modules is used to load datasets?",
+  "code": "",
+  "opts": [
+   "matplotlib",
+   "numpy",
+   "Sklearn",
+   "Scikit-learn"
+  ],
+  "key": 2,
+  "topic": "SVM",
+  "note": "الملف يختار C لأن sklearn هو الاسم المستخدم في الاستيراد، أما scikit-learn فهو اسم المكتبة نفسها."
+ },
+ {
+  "id": 59,
+  "title": "Which of the following is True?",
+  "code": "",
+  "opts": [
+   "SVM.SVC(kernel=\"linear\")",
+   "SVM.SVM(kernel=\"linear\")",
+   "SVM.SVS(kernel=\"linear\")",
+   "None"
+  ],
+  "key": 0,
+  "topic": "SVM",
+  "note": "الملف يختار A، والصيغة المعتادة هي svm.SVC(kernel=\"linear\") بحروف صغيرة لاسم الوحدة، إلا إذا استوردتها باسم SVM."
+ },
+ {
+  "id": 60,
+  "title": "Which of the following statements is correct to calculate accuracy?",
+  "code": "",
+  "opts": [
+   "clf.predict(xtest,ytest)",
+   "clf.accuracy(xtest,ytest)",
+   "plt.plot(xtest,ytest)",
+   "clf.score(xtest,ytest)"
+  ],
+  "key": 3,
+  "topic": "SVM",
+  "note": "تعيد الدالة clf.score(xtest, ytest) في مصنّف SVC نسبة التنبؤات الصحيحة على بيانات الاختبار."
+ },
+ {
+  "id": 61,
+  "title": "SVM is less effective when",
+  "code": "",
+  "opts": [
+   "data is linear separable",
+   "data is clean",
+   "data is noisy and overlapping",
+   "None"
+  ],
+  "key": 2,
+  "topic": "SVM",
+  "note": "الضوضاء وتداخل الفئات يصعّبان تحديد حد فاصل يعمّم جيدًا على بيانات جديدة."
+ },
+ {
+  "id": 62,
+  "title": "In SVM, when a dataset doesn't allow classification by a linear classifier, the dataset is",
+  "code": "",
+  "opts": [
+   "linear separable",
+   "nonlinear separable",
+   "All of above",
+   "None"
+  ],
+  "key": 1,
+  "topic": "SVM",
+  "note": "عندما يعجز سطح خطي عن الفصل بين الفئات، قد نحتاج إلى حد قرار غير خطي."
+ },
+ {
+  "id": 63,
+  "title": "A datapoint that differs significantly from other observations is called",
+  "code": "",
+  "opts": [
+   "outliers",
+   "outside",
+   "inside",
+   "None"
+  ],
+  "key": 0,
+  "topic": "SVM",
+  "note": "القيمة الشاذة هي ملاحظة تختلف بوضوح عن النمط العام لبقية البيانات."
+ },
+ {
+  "id": 64,
+  "title": "Classifying a dataset by moving away from a 2D view of data to a 3D view is known as",
+  "code": "",
+  "opts": [
+   "kernelling",
+   "linear separable",
+   "All of above",
+   "None"
+  ],
+  "key": 0,
+  "topic": "SVM",
+  "note": "يمكن تحويل البيانات إلى فضاء أعلى أبعادًا لتسهيل فصلها، وهو المقصود هنا بكلمة kernelling."
+ },
+ {
+  "id": 65,
+  "title": "______ is used to learn a linear classifier to classify a nonlinear dataset.",
+  "code": "",
+  "opts": [
+   "margin",
+   "support vectors",
+   "kernel trick",
+   "None"
+  ],
+  "key": 2,
+  "topic": "SVM",
+  "note": "تتيح حيلة النواة تعلّم فاصل خطي في فضاء خصائص يعطي حدًا غير خطي في الفضاء الأصلي."
+ },
+ {
+  "id": 66,
+  "title": "Linear operation in high dimension feature space is equivalent to nonlinear operation in low dimension.",
+  "code": "",
+  "opts": [
+   "TRUE",
+   "FALSE"
+  ],
+  "key": 0,
+  "topic": "SVM",
+  "note": "قد يظهر الحد الخطي في فضاء الخصائص الأعلى أبعادًا كمنحنى عند الرجوع إلى الفضاء الأصلي."
+ },
+ {
+  "id": 67,
+  "title": "When using the kernel trick to classify a dataset, every datapoint is mapped into high dimensional space.",
+  "code": "",
+  "opts": [
+   "TRUE",
+   "FALSE"
+  ],
+  "key": 0,
+  "topic": "SVM",
+  "note": "التمثيل في فضاء الخصائص ضمني، إذ تحسب النواة التشابه دون بناء إحداثيات كل نقطة صراحةً."
+ },
+ {
+  "id": 68,
+  "title": "Which of the following is correct?",
+  "code": "",
+  "opts": [
+   "clf.train(x,y)",
+   "clf.test(x,y)",
+   "clf.fit(xtrain,ytrain)",
+   "None"
+  ],
+  "key": 2,
+  "topic": "SVM",
+  "note": "يستقبل fit بيانات التدريب والفئات المقابلة لها لتدريب المصنّف."
+ },
+ {
+  "id": 69,
+  "title": "Which of the following is correct?",
+  "code": "",
+  "opts": [
+   "load_breast_cancer",
+   "loadbreastcancer",
+   "loadbreastcancer()",
+   "load_breast_cancer()"
+  ],
+  "key": 3,
+  "topic": "SVM",
+  "note": "القوسان في load_breast_cancer() يستدعيان الدالة لتحميل البيانات، وبدونهما تحصل على مرجع للدالة فقط."
+ },
+ {
+  "id": 70,
+  "title": "Which of the following is correct?",
+  "code": "",
+  "opts": [
+   "import sklearn from SVM",
+   "from sklearn import SVM",
+   "import SVM",
+   "sklearn import SVM"
+  ],
+  "key": 1,
+  "topic": "SVM",
+  "note": "الملف يقصد B، لكن بايثون تفرّق بين الحروف الكبيرة والصغيرة والصيغة الصحيحة هي from sklearn import svm."
+ },
+ {
+  "id": 71,
+  "title": "Which of the following is a clustering algorithm example?",
+  "code": "",
+  "opts": [
+   "k-means",
+   "KNN",
+   "mixture of gaussians",
+   "K-means and mixture of gaussians"
+  ],
+  "key": 3,
+  "topic": "K-Means",
+  "note": "يمكن استخدام كل من K-means ومزيج التوزيعات الغاوسية لتجميع النقاط المتشابهة."
+ },
+ {
+  "id": 72,
+  "title": "On which type of learning is clustering dependent on?",
+  "code": "",
+  "opts": [
+   "supervised learning",
+   "semi supervised",
+   "unsupervised learning",
+   "reinforcement learning"
+  ],
+  "key": 2,
+  "topic": "K-Means",
+  "note": "يكتشف التجميع المجموعات من البيانات من غير إجابات معروفة مسبقًا، لذا يُعد تعلّمًا غير خاضع للإشراف."
+ },
+ {
+  "id": 73,
+  "title": "Which of the following is not a clustering algorithm example?",
+  "code": "",
+  "opts": [
+   "KNN",
+   "meanshift",
+   "mixture of gaussians",
+   "Kmeans"
+  ],
+  "key": 0,
+  "topic": "K-Means",
+  "note": "تتنبأ KNN بفئة عينة جديدة من فئات جيرانها، بينما تكتشف بقية الخوارزميات مجموعات داخل البيانات."
+ },
+ {
+  "id": 74,
+  "title": "In Kmeans algorithm, what is the meaning of K?",
+  "code": "",
+  "opts": [
+   "nearest neighbours numbers",
+   "neighbours numbers",
+   "cluster numbers",
+   "features numbers"
+  ],
+  "key": 2,
+  "topic": "K-Means",
+  "note": "تحدد K في K-means عدد المجموعات المطلوب تكوينها."
+ },
+ {
+  "id": 75,
+  "title": "In built-in KMeans, how do we import the KMeans class?",
+  "code": "",
+  "opts": [
+   "from sklearn.cluster import KMeans",
+   "from sklearn import KMeans",
+   "import Kmeans",
+   "import KMeans from sklearn"
+  ],
+  "key": 0,
+  "topic": "K-Means",
+  "note": "يوجد الصنف KMeans داخل الوحدة sklearn.cluster وتهمّ حالة الحروف عند الاستيراد."
+ },
+ {
+  "id": 76,
+  "title": "In built-in KMeans, we compute KMeans clustering using…",
+  "code": "",
+  "opts": [
+   "km.fit(data)",
+   "km.Fit(data)",
+   "km.draw(data)",
+   "km.Draw(data)"
+  ],
+  "key": 0,
+  "topic": "K-Means",
+  "note": "تشغّل km.fit(data) عملية التجميع وتتعلم مراكز المجموعات من البيانات."
+ },
+ {
+  "id": 77,
+  "title": "In KMeans, we define the feature set using:",
+  "code": "",
+  "opts": [
+   "data = np.Array([[1,2],[2,2],[8,8]])",
+   "data = np.array([[1,2],[2,2],[8,8]])",
+   "data = np.list([[1,2],[2,2],[8,8]])",
+   "data = np.List[[1,2],[2,2],[8,8]])"
+  ],
+  "key": 1,
+  "topic": "K-Means",
+  "note": "تنشئ np.array مصفوفة من القوائم المتداخلة، ويمثل كل صف هنا نقطة بيانات."
+ },
+ {
+  "id": 78,
+  "title": "In built-in KMeans, which function is used to make a decision for a new feature point?",
+  "code": "",
+  "opts": [
+   "km.fit(new)",
+   "km.Predict(new)",
+   "km.predict(new)",
+   "km.Fit(new)"
+  ],
+  "key": 2,
+  "topic": "K-Means",
+  "note": "تسند km.predict(new) النقطة الجديدة إلى أقرب مركز تعلّمه النموذج."
+ },
+ {
+  "id": 79,
+  "title": "In built-in KMeans, how do we distribute labels on the clustered data?",
+  "code": "",
+  "opts": [
+   "labels=km.labels",
+   "labels=km.Labels_",
+   "labels=km.Labels",
+   "labels=km.labels_"
+  ],
+  "key": 3,
+  "topic": "K-Means",
+  "note": "تحتوي الخاصية labels_ بعد التدريب على رقم المجموعة لكل عينة، والشرطة السفلية الأخيرة جزء من الاسم."
+ },
+ {
+  "id": 80,
+  "title": "What type of data does unsupervised learning deal with?",
+  "code": "",
+  "opts": [
+   "semi-labeled data",
+   "labeled data",
+   "unlabeled data",
+   "labeled and unlabeled"
+  ],
+  "key": 2,
+  "topic": "K-Means",
+  "note": "يتعامل التعلّم غير الخاضع للإشراف مع عينات لا تحمل تسميات للفئات."
+ },
+ {
+  "id": 81,
+  "title": "What is meanshift?",
+  "code": "",
+  "opts": [
+   "supervised classification algorithm",
+   "supervised clustering algorithm",
+   "unsupervised clustering algorithm",
+   "unsupervised classification algorithm"
+  ],
+  "key": 2,
+  "topic": "Mean Shift",
+  "note": "تبحث MeanShift عن مناطق كثافة مرتفعة لتجميع البيانات دون تسميات مسبقة."
+ },
+ {
+  "id": 82,
+  "title": "In meanshift, to estimate bandwidth we use:",
+  "code": "",
+  "opts": [
+   "estimate_Bandwidth(X, quantile=0.2, n_samples=500)",
+   "estimate_bandwidth(X, quantile=0.2, n_samples=500)",
+   "Estimate_bandwidth(X, quantile=0.2, n_samples=500)",
+   "predict_bandwidth(X, quantile=0.2, n_samples=500)"
+  ],
+  "key": 1,
+  "topic": "Mean Shift",
+  "note": "تقدّر estimate_bandwidth حجم نافذة البحث من المسافات بين العينات، واسم الدالة كله بحروف صغيرة."
+ },
+ {
+  "id": 83,
+  "title": "In meanshift, to predict the cluster for all samples we use:",
+  "code": "",
+  "opts": [
+   "meanshift.Predict(X)",
+   "meanshift.predict(X)",
+   "meanshift.guess(X)",
+   "meanshift.Guess(X)"
+  ],
+  "key": 1,
+  "topic": "Mean Shift",
+  "note": "تعيد meanshift.predict(X) رقم المجموعة المتوقعة لكل عينة بعد تدريب النموذج."
+ },
+ {
+  "id": 84,
+  "title": "In meanshift, to generate data we use the function:",
+  "code": "",
+  "opts": [
+   "Generate_blobs()",
+   "make_Blobs()",
+   "generate_blobs()",
+   "make_blobs()"
+  ],
+  "key": 3,
+  "topic": "Mean Shift",
+  "note": "تولّد make_blobs() نقاطًا اصطناعية حول مراكز مختلفة لتجربة خوارزميات التجميع."
+ },
+ {
+  "id": 85,
+  "title": "To import the meanshift class we use:",
+  "code": "",
+  "opts": [
+   "from cluster import MeanShift",
+   "from sklearn. import MeanShift",
+   "from sklearn.cluster import MeanShift",
+   "import MeanShift"
+  ],
+  "key": 1,
+  "topic": "Mean Shift",
+  "note": "الملف يحدّد B بالخطأ، والصحيح C لأن الاستيراد السليم هو from sklearn.cluster import MeanShift."
+ },
+ {
+  "id": 86,
+  "title": "To import estimate_bandwidth function we use:",
+  "code": "",
+  "opts": [
+   "from sklearn.cluster import estimate_bandwidth",
+   "from sklearn import estimate_bandwidth",
+   "from cluster import estimate_bandwidth",
+   "from sklearn.cluster import estimate bandwidth"
+  ],
+  "key": 0,
+  "topic": "Mean Shift",
+  "note": "توجد دالة estimate_bandwidth في الوحدة sklearn.cluster مع الصنف MeanShift."
+ },
+ {
+  "id": 87,
+  "title": "All of the following are meanshift algorithm advantages except",
+  "code": "",
+  "opts": [
+   "it has only one parameter-bandwidth",
+   "no assumptions on number of data clusters",
+   "it has better performance than kmeans",
+   "expensive for large features"
+  ],
+  "key": 3,
+  "topic": "Mean Shift",
+  "note": "ارتفاع تكلفة الحساب مع زيادة عدد الخصائص من عيوب MeanShift، ولا تتفوق دائمًا على K-means."
+ },
+ {
+  "id": 88,
+  "title": "All of the following are meanshift algorithm disadvantages except",
+  "code": "",
+  "opts": [
+   "expensive for large features",
+   "it is very slow",
+   "it has only one parameter-bandwidth",
+   "depends on the size of the window"
+  ],
+  "key": 2,
+  "topic": "Mean Shift",
+  "note": "الاعتماد على معامل أساسي واحد هو عرض النافذة يُعد ميزة، رغم أن اختيار قيمته يؤثر في النتيجة."
+ },
+ {
+  "id": 89,
+  "title": "Which of the following techniques is used for image segmentation?",
+  "code": "",
+  "opts": [
+   "kmeans algorithm",
+   "meanshift algorithm",
+   "Knn algorithm",
+   "neural network algorithm"
+  ],
+  "key": 1,
+  "topic": "Mean Shift",
+  "note": "الملف يقصد MeanShift لأنها تجمع البكسلات المتشابهة، ويمكن أيضًا استخدام K-means والشبكات العصبية لتقسيم الصور."
+ },
+ {
+  "id": 90,
+  "title": "Which of the following techniques perform well in video tracking?",
+  "code": "",
+  "opts": [
+   "neural network algorithm",
+   "Knn algorithm",
+   "meanshift algorithm",
+   "kmeans algorithm"
+  ],
+  "key": 2,
+  "topic": "Mean Shift",
+  "note": "الملف يقصد MeanShift لأنها تحرّك نافذة البحث نحو موضع الهدف عبر الإطارات، ويمكن للشبكات العصبية أيضًا تتبّعه."
+ },
+ {
+  "id": 91,
+  "title": "In built in KNN program, which of the following functions is used to guess the class of a new point?",
+  "code": "",
+  "opts": [
+   "knn.Predict(incoming_point)",
+   "knn.predict(incoming_point)",
+   "knn.guess(incoming_point)",
+   "knn.Guess(incoming_point)"
+  ],
+  "key": 1,
+  "topic": "KNN",
+  "note": "تستخدم KNN الدالة predict بحروف صغيرة لتحديد فئة النقطة الجديدة من فئات جيرانها."
+ },
+ {
+  "id": 92,
+  "title": "Which of the following statements is correct?",
+  "code": "",
+  "opts": [
+   "from sklearn.model_selection import train_test_split",
+   "from scikit_learn.model_selection import train_test_split",
+   "from model_selection import train_test_split",
+   "from sklearn import train_test_split"
+  ],
+  "key": 0,
+  "topic": "Scikit-learn",
+  "note": "توجد دالة تقسيم بيانات التدريب والاختبار train_test_split في الوحدة sklearn.model_selection."
+ },
+ {
+  "id": 93,
+  "title": "Which of the following statements is correct?",
+  "code": "",
+  "opts": [
+   "from sklearn.datasets import load_breast_cancer",
+   "from pandas import load_breast_cancer",
+   "from sklearn import load_breast_cancer",
+   "none"
+  ],
+  "key": 0,
+  "topic": "Scikit-learn",
+  "note": "توفر الوحدة sklearn.datasets دالة load_breast_cancer لتحميل مجموعة البيانات الجاهزة."
+ },
+ {
+  "id": 94,
+  "title": "Which of the following statements is correct?",
+  "code": "",
+  "opts": [
+   "train_test_split(test_size=0.2)",
+   "train_test_split(cancer.data, cancer.target, test_size=0.2)",
+   "train_test_split(cancer.data, cancer.target, testsize=0.2)",
+   "none"
+  ],
+  "key": 1,
+  "topic": "Scikit-learn",
+  "note": "تمرّر الخصائص والفئات معًا إلى train_test_split وتخصّص test_size=0.2 نسبة 20% للاختبار."
+ },
+ {
+  "id": 95,
+  "title": "Which module is used to import support vector machine?",
+  "code": "",
+  "opts": [
+   "numpy",
+   "matplotlib",
+   "pandas",
+   "sklearn"
+  ],
+  "key": 3,
+  "topic": "SVM",
+  "note": "تضم مكتبة sklearn الوحدة svm التي تحتوي على مصنّف SVC."
+ }
+];
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id), total=bank.length, letters='ABCD', storage='practical-ml-95-v1';
+const icon=name=>'<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const safe=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const all=bank.map(q=>q.id), special=[8,12,14,38,42,50,58,59,70,85,89,90];
+let state={at:1,answers:{},saved:[]}, tab='all',shown=false,flashTimer;
+try{const v=JSON.parse(localStorage.getItem(storage));if(v&&all.includes(v.at)&&v.answers&&Array.isArray(v.saved))state=v}catch{}
+function persist(){try{localStorage.setItem(storage,JSON.stringify(state))}catch{}}
+function toast(text){clearTimeout(flashTimer);$('toast').textContent=text;$('toast').hidden=false;flashTimer=setTimeout(()=>$('toast').hidden=true,2050)}
+const question=()=>bank[state.at-1];
+const answer=id=>state.answers[id];
+const wrong=()=>all.filter(i=>answer(i)!=null&&answer(i)!==bank[i-1].key);
+const remaining=()=>all.filter(i=>answer(i)==null);
+const score=()=>total-remaining().length-wrong().length;
+const done=()=>answer(state.at)!=null;
+function jump(n){
+ if(!all.includes(n))return;
+ if($('mapDialog').open)$('mapDialog').close();
+ if(state.retry&&!state.retry.includes(n))state.retry=null;state.at=n;shown=false;persist();render();
+ window.scrollTo(0,0);$('prompt').focus({preventScroll:true});
+}
+function choose(i){
+ if(done()||shown||!question().opts[i])return;
+ state.answers[state.at]=i;persist();render();
+ if($('feedback').getBoundingClientRect().bottom>innerHeight-40)$('next').scrollIntoView({block:'nearest'});
+}
+const refs={42:'neighbors.html',50:'neighbors.html',59:'svm.html',70:'svm.html',85:'generated/sklearn.cluster.MeanShift.html'};
+function render(){
+ const q=question(),picked=answer(q.id),visible=done()||shown;
+ $('topic').textContent=q.topic;
+ $('questionNo').innerHTML='السؤال '+q.id+' <span>من '+total+'</span>';
+ $('prompt').textContent=q.title;$('snippet').hidden=!q.code;$('snippet').textContent=q.code;
+ $('choices').replaceChildren();
+ q.opts.forEach((s,i)=>{
+  let b=document.createElement('button');
+  const status=visible&&i===q.key?'good':picked===i?'bad':'';
+  b.className='option '+status+(/(\(|=|import )/.test(s)&&q.id>=35&&s.length>8?' program':'');
+  b.innerHTML='<b>'+letters[i]+'</b><span>'+safe(s)+'</span><i>'+(status?icon(status==='good'?'check':'x'):'')+'</i>';
+  b.disabled=visible;
+  b.onclick=()=>choose(i);$('choices').append(b);
+ });
+ const fb=$('feedback');fb.hidden=!visible;
+ if(visible){
+  let matched=picked===q.key,warning=special.includes(q.id);
+  fb.className=warning?'warning':'';
+  let label=shown?'إجابة الملف':warning?(matched?'إجابتك تطابق الملف':'إجابتك تختلف عن الملف'):(matched?'إجابة صحيحة':'إجابة غير صحيحة');
+  fb.innerHTML='<strong class="'+(shown?'':matched?'positive':'negative')+'">'+label+' · <bdi>'+letters[q.key]+'</bdi></strong>'+safe(q.note)+(refs[q.id]?' <a target="_blank" rel="noopener noreferrer" href="https://scikit-learn.org/stable/modules/'+refs[q.id]+'">مرجع المكتبة</a>':'');
+ }
+ $('reveal').hidden=done();$('reveal').innerHTML=icon('eye')+(shown?'إخفاء الإجابة':'إظهار الإجابة');
+ const group=state.retry;
+ $('back').disabled=group?group.indexOf(q.id)<=0:q.id===1;
+ $('next').textContent=(group?!group.some(i=>i!==q.id&&answer(i)==null):(!remaining().length||q.id===total))?'النتيجة':'التالي';
+ renderStats();drawMap();markButton()
+}
+function markButton(){
+ const marked=state.saved.includes(state.at);
+ $('save').setAttribute('aria-pressed',marked);
+ $('save').title=marked?'إلغاء حفظ السؤال':'حفظ السؤال';
+ $('save').setAttribute('aria-label',$('save').title)
+}
+function renderStats(){
+ const left=remaining().length,n=total-left,pct=Math.round(100*n/total)+'%';
+ $('total').textContent='أجبت عن '+n+' من '+total+' سؤالًا';
+ $('percent').textContent=pct;$('percent').parentElement.style.setProperty('--value',pct);
+ $('mStats').innerHTML=$('stats').innerHTML=[[score(),'صحيح','check'],[wrong().length,'خطأ','x'],[left,'متبقي','timer']].map(([n,title,name])=>'<div class="metric"><b>'+icon(name)+n+'</b>'+title+'</div>').join('')
+}
+function drawMap(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+ const ids=tab==='all'?all:tab==='saved'?all.filter(i=>state.saved.includes(i)):wrong();
+ const el=$('grid');el.replaceChildren();
+ for(let id of ids){
+  const b=document.createElement('button');b.textContent=id;
+  const result=answer(id)==null?'':answer(id)===bank[id-1].key?'good':'bad';
+  b.className='num '+result+(state.saved.includes(id)?' marked':'');
+  b.setAttribute('aria-current',id===state.at);
+  b.setAttribute('aria-label','سؤال '+id+(result==='good'?' صحيح':result==='bad'?' خطأ':''));
+  b.onclick=()=>jump(id);el.append(b)
+ }
+ if(!ids.length)el.innerHTML='<p dir="rtl">'+(tab==='wrong'?'لا توجد إجابات خاطئة حتى الآن.':'اضغط علامة الحفظ بجوار رقم السؤال لمراجعته هنا.')+'</p>';
+ $('mapAction').replaceChildren();
+ if(tab==='wrong'&&ids.length){let b=document.createElement('button');b.textContent='إعادة حل الأخطاء ('+ids.length+')';b.onclick=()=>{$('mapDialog').close();retry()};$('mapAction').append(b)}
+ if(tab==='all'&&remaining().length&&remaining().length<total){let b=document.createElement('button');b.textContent='أول سؤال بدون إجابة';b.onclick=()=>jump(remaining()[0]);$('mapAction').append(b)}
+}
+function modal(title,content,buttons){
+ $('modalTitle').textContent=title;$('modalContent').innerHTML=content;$('actions').replaceChildren();
+ buttons.forEach(([text,fn],i)=>{const b=document.createElement('button');b.textContent=text;b.className=i?'':'primary';b.onclick=()=>{$('modal').close();fn()};$('actions').append(b)});
+ if(!$('modal').open)$('modal').showModal()
+}
+function reset(){modal('بدء محاولة جديدة','سيتم مسح إجاباتك والاحتفاظ بالأسئلة المحفوظة.',[['ابدأ من جديد',()=>{state.answers={};state.retry=null;tab='all';jump(1)}],['إلغاء',()=>{}]])}
+function retry(){
+ const ids=wrong();if(!ids.length)return;
+ modal('إعادة حل الأخطاء','ستُمسح الإجابات الخاطئة فقط وعددها '+ids.length+'، وستبقى إجاباتك الصحيحة محفوظة.',[['إعادة الحل',()=>{state.retry=ids;ids.forEach(i=>delete state.answers[i]);tab='all';jump(ids[0])}],['إلغاء',()=>{}]])
+}
+function results(){
+ const left=remaining(),bad=wrong(),buttons=[],n=total-left.length;
+ if(left.length)buttons.push(['أكمل الأسئلة المتبقية ('+left.length+')',()=>{state.retry=null;jump(left[0])}]);
+ if(bad.length)buttons.push(['إعادة حل الأخطاء ('+bad.length+')',retry],['مراجعة الأخطاء',()=>{tab='wrong';jump(bad[0]);if(matchMedia('(max-width:815px)').matches)openMap()}]);
+ if(n)buttons.push(['البدء من جديد',reset]);
+ modal(left.length?'نتيجتك حتى الآن':'أنهيت جميع الأسئلة','<b>'+score()+' إجابة صحيحة من '+n+'</b><p>عدد الأخطاء '+bad.length+' · المتبقي '+left.length+'</p>'+(n?'<p>نسبة الإجابات المطابقة للمفتاح '+Math.round(score()*100/n)+'%</p>':''),buttons)
+}
+function next(){
+ const retry=state.retry;
+ if(retry?.includes(state.at)){
+  const id=retry.find(i=>i>state.at&&answer(i)==null)??retry.find(i=>i!==state.at&&answer(i)==null);
+  if(id)return jump(id);
+  state.retry=null;persist();return results()
+ }
+ if(state.at===total||!remaining().length)return results();
+ jump(state.at+1)
+}
+function openMap(){$('mapDialog').append($('map'));$('mapDialog').showModal();$('mapDialog').scrollTop=0}
+$('mapDialog').onclose=()=>$('mapSlot').append($('map'));
+$('mapBtn').onclick=openMap;$('closeMap').onclick=()=>$('mapDialog').close();
+$('close').onclick=()=>$('modal').close();
+for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{if(e.target===d)d.close()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawMap()});
+$('save').onclick=()=>{
+ const i=state.at,old=state.saved.includes(i);
+ if(old)state.saved=state.saved.filter(n=>n!==i);else state.saved.push(i);
+ persist();markButton();drawMap();toast(old?'تمت إزالة السؤال من المحفوظات':'تم حفظ السؤال للمراجعة')
+};
+$('reveal').onclick=()=>{shown=!shown;render();if(shown)$('next').scrollIntoView({block:'nearest'})};
+$('next').onclick=next;$('back').onclick=()=>jump(state.retry?state.retry[state.retry.indexOf(state.at)-1]:state.at-1);$('resetBtn').onclick=reset;$('results').onclick=results;
+$('share').onclick=async()=>{
+ let url=location.href.split(/[?#]/)[0];
+ if(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)){
+   if(window.PUBLIC_URL)url=window.PUBLIC_URL;
+   else {modal('مشاركة النسخة','يمكنك إرسال ملف الموقع كاملًا لزملائك. كل شخص يحل الأسئلة على جهازه دون مشاركة الإجابات.',[['حسنًا',()=>{}]]);return}
+ }
+ try{if(navigator.share){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);toast('تم نسخ رابط الموقع')}
+ catch(e){if(e.name==='AbortError')return;modal('رابط الموقع','<input aria-label="رابط المشاركة" dir="ltr" readonly>',[]);const field=$('modalContent').querySelector('input');field.value=url;field.select()}
+};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat||document.querySelector('dialog[open]'))return;
+ let k=e.key.toUpperCase();
+ if(/^[1-4ABCD]$/.test(k))choose(letters.includes(k)?letters.indexOf(k):Number(k)-1);
+ else if(k==='ARROWLEFT'||(k==='ENTER'&&document.activeElement.tagName!=='BUTTON')){e.preventDefault();next()}
+ else if(k==='ARROWRIGHT')$('back').onclick()
+});
+render()
+</script>
+</body></html>
